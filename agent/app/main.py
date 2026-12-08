@@ -8,6 +8,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 
 from .agent import ShoppingAgent
+from .catalog import store_catalog
 from .config import load_settings
 from .llm import LlmError, OpenAICompatibleClient
 from .tools_client import ToolsClient, ToolsUnavailable
@@ -59,6 +60,10 @@ def get_agent(request: Request) -> ShoppingAgent:
     return request.app.state.agent
 
 
+def get_tools(request: Request) -> ToolsClient:
+    return request.app.state.tools
+
+
 @app.post("/api/chat", response_model=ChatResponse)
 async def chat(body: ChatRequest, request: Request, agent: ShoppingAgent = Depends(get_agent)) -> ChatResponse:
     # The browser keeps the conversation, so any instance can answer (Cloud Run scales without shared state).
@@ -78,6 +83,16 @@ async def chat(body: ChatRequest, request: Request, agent: ShoppingAgent = Depen
         tool_calls=[asdict(t) for t in result.tool_calls],
         grounding=result.grounding,
     )
+
+
+@app.get("/api/catalog")
+async def catalog(tools: ToolsClient = Depends(get_tools)) -> dict:
+    """Everything the store sells, by category. Read straight from the tools API: no LLM, no quota."""
+    try:
+        return {"categories": await store_catalog(tools)}
+    except ToolsUnavailable as e:
+        log.error("Tools failure: %s", e)
+        raise HTTPException(503, "קטלוג המוצרים לא זמין כרגע. נסו שוב בעוד דקה.") from e
 
 
 @app.get("/api/health")

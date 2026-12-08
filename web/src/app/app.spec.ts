@@ -80,6 +80,29 @@ describe('App', () => {
     request.flush(RESPONSE);
     await second;
   });
+  it('lists the catalog from /api/catalog and turns a category click into a question', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    (el.querySelector('header .ghost') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    http.expectOne('/api/catalog').flush({
+      categories: [{ slug: 'running-shoes', name: 'נעלי ריצה', product_count: 1, min_price: 279.9, max_price: 279.9,
+        genders: ['women'], brands: ['Velox'], products: RESPONSE.products }],
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.querySelector('app-catalog-panel li')?.textContent).toContain('Velox Breeze לנשים');
+    expect(el.querySelector('app-catalog-panel li')?.textContent).toContain('279.90 ₪');
+
+    (el.querySelector('app-catalog-panel .cat') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(el.querySelector('app-catalog-panel')).toBeNull();
+    expect((el.querySelector('input[name=q]') as HTMLInputElement).value).toBe('מה יש לכם בנעלי ריצה?');
+    http.expectNone('/api/chat');
+  });
 });
 
 describe('replyText', () => {

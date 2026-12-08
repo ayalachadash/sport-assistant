@@ -4,10 +4,15 @@
     <strong>עוזר הקניות</strong>
     <small>ממליץ רק על מוצרים שקיימים במלאי, במחיר האמיתי</small>
   </div>
+  <button class="ghost" type="button" (click)="catalogOpen.set(true)">מה יש בחנות?</button>
   @if (chat.messages().length) {
     <button class="ghost" type="button" (click)="chat.reset()">שיחה חדשה</button>
   }
 </header>
+
+@if (catalogOpen()) {
+  <app-catalog-panel (closed)="catalogOpen.set(false)" (ask)="askAbout($event)" />
+}
 
 <main #log>
   @if (!chat.messages().length) {
@@ -19,6 +24,7 @@
           <button type="button" (click)="submit(example)">{{ example }}</button>
         }
       </div>
+      <button type="button" class="link" (click)="catalogOpen.set(true)">לא בטוחים מה לשאול? ראו מה יש בחנות</button>
     </section>
   }
 
@@ -60,6 +66,7 @@
 
 <form (ngSubmit)="submit()">
   <input
+    #input
     name="q"
     [ngModel]="draft()"
     (ngModelChange)="draft.set($event)"

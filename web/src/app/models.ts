@@ -38,3 +38,15 @@ export interface ChatMessage {
   grounding?: ChatResponse['grounding'];
   error?: boolean;
 }
+
+/** One category of the store, with its products, as GET /api/catalog returns it. */
+export interface CatalogCategory {
+  slug: string;
+  name: string;
+  product_count: number;
+  min_price: number;
+  max_price: number;
+  genders: string[];
+  brands: string[];
+  products: Product[];
+}

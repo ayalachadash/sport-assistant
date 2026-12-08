@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 
 from app.agent import ChatResult
 from app.llm import LlmError
-from app.main import app, get_agent
+from app.main import app, get_agent, get_tools
 from tests.fakes import BREEZE
 
 
@@ -57,3 +57,35 @@ def test_llm_failure_is_a_503_with_a_hebrew_message():
         response = client.post("/api/chat", json={"messages": [{"role": "user", "content": "היי"}]})
     assert response.status_code == 503
     assert "העוזר לא זמין" in response.json()["detail"]
+
+
+class CatalogTools:
+    def __init__(self, categories_ok: bool = True):
+        self.categories_ok = categories_ok
+        self.calls = []
+
+    async def call(self, name, arguments):
+        self.calls.append((name, arguments))
+        if name == "list_categories":
+            if not self.categories_ok:
+                return {"ok": False, "error": "database down"}
+            return {"ok": True, "result": {"categories": [{"slug": "running-shoes", "name": "נעלי ריצה", "product_count": 1}]}}
+        return {"ok": True, "result": {"products": [BREEZE]}}
+
+
+def test_catalog_lists_categories_with_their_products_without_the_llm():
+    tools = CatalogTools()
+    app.dependency_overrides[get_tools] = lambda: tools
+    with TestClient(app) as client:
+        response = client.get("/api/catalog")
+    assert response.status_code == 200
+    category = response.json()["categories"][0]
+    assert category["name"] == "נעלי ריצה" and category["products"][0]["sku"] == "RUN-W-101"
+    assert tools.calls[1] == ("search_products", {"category": "running-shoes", "sort_by": "price_asc", "limit": 10})
+
+
+def test_catalog_answers_503_when_the_tools_fail():
+    app.dependency_overrides[get_tools] = lambda: CatalogTools(categories_ok=False)
+    with TestClient(app) as client:
+        response = client.get("/api/catalog")
+    assert response.status_code == 503
