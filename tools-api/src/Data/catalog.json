@@ -1,0 +1,186 @@
+{
+  "categories": [
+    { "slug": "running-shoes", "name": "נעלי ריצה", "keywords": ["נעלי ספורט", "נעלי ריצה", "ריצה", "נעליים", "נעל", "סניקרס"] },
+    { "slug": "training-shoes", "name": "נעלי אימון", "keywords": ["נעלי ספורט", "נעלי אימון", "חדר כושר", "כושר", "נעליים", "נעל", "סניקרס"] },
+    { "slug": "basketball-shoes", "name": "נעלי כדורסל", "keywords": ["נעלי ספורט", "נעלי כדורסל", "כדורסל", "נעליים", "נעל"] },
+    { "slug": "lifestyle-shoes", "name": "סניקרס יומיומיות", "keywords": ["סניקרס", "נעלי אופנה", "יומיום", "נעליים", "נעל", "נעלי ספורט"] },
+    { "slug": "tops", "name": "חולצות ספורט", "keywords": ["חולצה", "חולצות", "טישירט", "גופייה", "דרייפיט"] },
+    { "slug": "sports-bras", "name": "חזיות ספורט", "keywords": ["חזייה", "חזיית ספורט", "טופ"] },
+    { "slug": "shorts", "name": "מכנסיים קצרים", "keywords": ["שורט", "שורטים", "מכנס", "מכנסיים", "מכנסיים קצרים"] },
+    { "slug": "leggings", "name": "טייצים", "keywords": ["טייץ", "טייצים", "מכנסיים ארוכים", "מכנס"] },
+    { "slug": "outerwear", "name": "מעילים וקפוצ'ונים", "keywords": ["מעיל", "ג'קט", "קפוצ'ון", "סווטשירט", "מעיל רוח"] },
+    { "slug": "socks", "name": "גרביים", "keywords": ["גרב", "גרביים"] },
+    { "slug": "accessories", "name": "אביזרים", "keywords": ["תיק", "בקבוק", "אביזר", "אביזרים"] }
+  ],
+  "products": [
+    {
+      "sku": "RUN-W-101", "name": "Velox Breeze לנשים", "brand": "Velox", "category": "running-shoes", "gender": "women",
+      "price": 279.90, "description": "נעל ריצה קלה עם ריפוד רך, מתאימה לריצות יומיות עד 10 ק\"מ.",
+      "colors": ["ורוד", "לבן"], "sizes": ["36", "37", "38", "39", "40", "41"],
+      "outOfStock": ["ורוד/38"], "lowStock": ["לבן/38"]
+    },
+    {
+      "sku": "RUN-W-102", "name": "Strida Flow לנשים", "brand": "Strida", "category": "running-shoes", "gender": "women",
+      "price": 349.90, "salePrice": 299.90, "description": "נעל ריצה עם סוליה גמישה וגב נושם. במבצע.",
+      "colors": ["סגול", "שחור"], "sizes": ["36", "37", "38", "38.5", "39", "40"],
+      "outOfStock": ["סגול/40"]
+    },
+    {
+      "sku": "RUN-W-103", "name": "Peakline Trail לנשים", "brand": "Peakline", "category": "running-shoes", "gender": "women",
+      "price": 429.90, "description": "נעל ריצת שטח עם אחיזה חזקה וסוליה עמידה במים.",
+      "colors": ["ירוק", "אפור"], "sizes": ["37", "38", "39", "40", "41"]
+    },
+    {
+      "sku": "TRN-W-201", "name": "Aerofit Studio לנשים", "brand": "Aerofit", "category": "training-shoes", "gender": "women",
+      "price": 239.90, "description": "נעל אימון יציבה לחדר כושר, פילאטיס ואימוני HIIT.",
+      "colors": ["לבן", "תכלת"], "sizes": ["36", "37", "38", "38.5", "39", "40"],
+      "outOfStock": ["תכלת/38", "תכלת/38.5"]
+    },
+    {
+      "sku": "LIF-W-301", "name": "Kanga Court לנשים", "brand": "Kanga", "category": "lifestyle-shoes", "gender": "women",
+      "price": 259.90, "description": "סניקרס עור סינטטי בסגנון קלאסי ליום-יום.",
+      "colors": ["לבן", "בז'"], "sizes": ["36", "37", "38", "39", "40", "41"]
+    },
+    {
+      "sku": "RUN-M-111", "name": "Velox Breeze לגברים", "brand": "Velox", "category": "running-shoes", "gender": "men",
+      "price": 279.90, "description": "נעל ריצה קלה עם ריפוד רך, מתאימה לריצות יומיות עד 10 ק\"מ.",
+      "colors": ["שחור", "כחול כהה"], "sizes": ["40", "41", "42", "43", "44", "45", "46"],
+      "lowStock": ["שחור/44"]
+    },
+    {
+      "sku": "RUN-M-112", "name": "Strida Flow לגברים", "brand": "Strida", "category": "running-shoes", "gender": "men",
+      "price": 349.90, "salePrice": 299.90, "description": "נעל ריצה עם סוליה גמישה וגב נושם. במבצע.",
+      "colors": ["אפור", "כחול"], "sizes": ["40", "41", "42", "43", "44", "45"]
+    },
+    {
+      "sku": "RUN-M-113", "name": "Northpace Tempo לגברים", "brand": "Northpace", "category": "running-shoes", "gender": "men",
+      "price": 459.90, "description": "נעל ריצה מהירה עם לוחית סיבים לתחרויות ולאימוני טמפו.",
+      "colors": ["כתום", "לבן"], "sizes": ["40", "41", "42", "43", "44", "45", "46"]
+    },
+    {
+      "sku": "RUN-M-114", "name": "Peakline Trail לגברים", "brand": "Peakline", "category": "running-shoes", "gender": "men",
+      "price": 449.90, "description": "נעל ריצת שטח עם אחיזה חזקה וסוליה עמידה במים.",
+      "colors": ["ירוק", "שחור"], "sizes": ["41", "42", "43", "44", "45", "46"]
+    },
+    {
+      "sku": "TRN-M-211", "name": "Aerofit Power לגברים", "brand": "Aerofit", "category": "training-shoes", "gender": "men",
+      "price": 299.90, "description": "נעל אימון עם עקב יציב להרמת משקולות ולאימון פונקציונלי.",
+      "colors": ["שחור", "אדום"], "sizes": ["40", "41", "42", "43", "44", "45"],
+      "outOfStock": ["אדום/42"]
+    },
+    {
+      "sku": "BSK-U-401", "name": "Kanga Hoop Pro", "brand": "Kanga", "category": "basketball-shoes", "gender": "unisex",
+      "price": 499.90, "description": "נעל כדורסל גבוהה עם תמיכה בקרסול וריפוד אוויר.",
+      "colors": ["שחור", "לבן"], "sizes": ["39", "40", "41", "42", "43", "44", "45", "46", "47"]
+    },
+    {
+      "sku": "BSK-U-402", "name": "Velox Rebound", "brand": "Velox", "category": "basketball-shoes", "gender": "unisex",
+      "price": 389.90, "salePrice": 349.90, "description": "נעל כדורסל נמוכה וקלה לשחקני גארד. במבצע.",
+      "colors": ["אדום", "כחול"], "sizes": ["40", "41", "42", "43", "44", "45", "46"]
+    },
+    {
+      "sku": "LIF-U-311", "name": "Northpace Classic Low", "brand": "Northpace", "category": "lifestyle-shoes", "gender": "unisex",
+      "price": 329.90, "description": "סניקרס בד נמוכות בסגנון רטרו.",
+      "colors": ["לבן", "שחור", "כחול כהה"], "sizes": ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"],
+      "outOfStock": ["שחור/38"]
+    },
+    {
+      "sku": "LIF-U-312", "name": "Kanga Retro 89", "brand": "Kanga", "category": "lifestyle-shoes", "gender": "unisex",
+      "price": 289.90, "description": "סניקרס זמש בהשראת שנות ה-80.",
+      "colors": ["אפור", "ירוק"], "sizes": ["37", "38", "39", "40", "41", "42", "43", "44"],
+      "lowStock": ["אפור/38"]
+    },
+    {
+      "sku": "RUN-K-121", "name": "Velox Breeze לילדים", "brand": "Velox", "category": "running-shoes", "gender": "kids",
+      "price": 179.90, "description": "נעל ספורט לילדים עם סגירת סקוטש.",
+      "colors": ["ורוד", "כחול"], "sizes": ["28", "29", "30", "31", "32", "33", "34", "35", "36"]
+    },
+    {
+      "sku": "LIF-K-321", "name": "Kanga Lights לילדים", "brand": "Kanga", "category": "lifestyle-shoes", "gender": "kids",
+      "price": 149.90, "description": "סניקרס לילדים עם אורות בסוליה.",
+      "colors": ["סגול", "שחור"], "sizes": ["26", "27", "28", "29", "30", "31", "32", "33", "34"]
+    },
+    {
+      "sku": "TOP-W-501", "name": "חולצת ריצה Aerofit Dry לנשים", "brand": "Aerofit", "category": "tops", "gender": "women",
+      "price": 89.90, "description": "חולצה קצרה מבד מנדף זיעה.",
+      "colors": ["שחור", "ורוד", "לבן"], "sizes": ["XS", "S", "M", "L", "XL"]
+    },
+    {
+      "sku": "TOP-W-502", "name": "גופיית ריצה Strida לנשים", "brand": "Strida", "category": "tops", "gender": "women",
+      "price": 69.90, "description": "גופייה קלה עם גב פתוח לאוורור.",
+      "colors": ["תכלת", "לבן"], "sizes": ["XS", "S", "M", "L"]
+    },
+    {
+      "sku": "TOP-M-511", "name": "חולצת אימון Aerofit Dry לגברים", "brand": "Aerofit", "category": "tops", "gender": "men",
+      "price": 79.90, "description": "חולצה קצרה מבד מנדף זיעה.",
+      "colors": ["שחור", "אפור", "כחול כהה"], "sizes": ["S", "M", "L", "XL", "XXL"],
+      "outOfStock": ["כחול כהה/M"]
+    },
+    {
+      "sku": "TOP-K-521", "name": "חולצת ספורט לילדים Velox", "brand": "Velox", "category": "tops", "gender": "kids",
+      "price": 49.90, "description": "חולצת כותנה-פוליאסטר לילדים. מידה לפי גיל.",
+      "colors": ["צהוב", "כחול"], "sizes": ["6", "8", "10", "12", "14"]
+    },
+    {
+      "sku": "BRA-W-601", "name": "חזיית ספורט Aerofit Support", "brand": "Aerofit", "category": "sports-bras", "gender": "women",
+      "price": 129.90, "description": "חזיית ספורט בתמיכה גבוהה לריצה ולאימונים עצימים.",
+      "colors": ["שחור", "בורדו"], "sizes": ["XS", "S", "M", "L", "XL"]
+    },
+    {
+      "sku": "SHO-M-701", "name": "מכנסי ריצה קצרים Northpace לגברים", "brand": "Northpace", "category": "shorts", "gender": "men",
+      "price": 99.90, "description": "מכנס קצר 7 אינץ' עם כיס לטלפון.",
+      "colors": ["שחור", "אפור"], "sizes": ["S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "sku": "SHO-W-702", "name": "מכנסי ריצה קצרים Strida לנשים", "brand": "Strida", "category": "shorts", "gender": "women",
+      "price": 89.90, "description": "מכנס קצר עם טייץ פנימי.",
+      "colors": ["שחור", "ורוד"], "sizes": ["XS", "S", "M", "L"]
+    },
+    {
+      "sku": "LEG-W-801", "name": "טייץ 7/8 Aerofit Sculpt", "brand": "Aerofit", "category": "leggings", "gender": "women",
+      "price": 149.90, "salePrice": 119.90, "description": "טייץ באורך 7/8 עם מותן גבוה. במבצע.",
+      "colors": ["שחור", "ירוק זית", "בורדו"], "sizes": ["XS", "S", "M", "L", "XL"],
+      "outOfStock": ["בורדו/S"]
+    },
+    {
+      "sku": "LEG-W-802", "name": "טייץ ריצה ארוך Strida Thermal", "brand": "Strida", "category": "leggings", "gender": "women",
+      "price": 189.90, "description": "טייץ ארוך מחמם לריצות חורף, עם פסים מחזירי אור.",
+      "colors": ["שחור"], "sizes": ["XS", "S", "M", "L"]
+    },
+    {
+      "sku": "LEG-M-811", "name": "טייץ דחיסה Northpace לגברים", "brand": "Northpace", "category": "leggings", "gender": "men",
+      "price": 139.90, "description": "טייץ דחיסה ארוך להתאוששות ולריצות קרות.",
+      "colors": ["שחור"], "sizes": ["S", "M", "L", "XL"]
+    },
+    {
+      "sku": "OUT-U-901", "name": "מעיל רוח Peakline Shell", "brand": "Peakline", "category": "outerwear", "gender": "unisex",
+      "price": 249.90, "description": "מעיל רוח קל ומתקפל, דוחה מים.",
+      "colors": ["צהוב", "שחור"], "sizes": ["XS", "S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "sku": "OUT-M-902", "name": "קפוצ'ון Velox לגברים", "brand": "Velox", "category": "outerwear", "gender": "men",
+      "price": 219.90, "description": "קפוצ'ון פליז עם רוכסן מלא.",
+      "colors": ["אפור", "כחול כהה"], "sizes": ["S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "sku": "OUT-W-903", "name": "קפוצ'ון Velox לנשים", "brand": "Velox", "category": "outerwear", "gender": "women",
+      "price": 229.90, "salePrice": 179.90, "description": "קפוצ'ון קרופ מפליז רך. במבצע.",
+      "colors": ["ורוד", "אפור"], "sizes": ["XS", "S", "M", "L"]
+    },
+    {
+      "sku": "SOC-U-1001", "name": "מארז 3 זוגות גרבי ריצה Strida", "brand": "Strida", "category": "socks", "gender": "unisex",
+      "price": 49.90, "description": "גרביים נמוכות עם ריפוד בעקב ובאצבעות.",
+      "colors": ["לבן", "שחור"], "sizes": ["35-38", "39-42", "43-46"]
+    },
+    {
+      "sku": "ACC-U-1101", "name": "תיק ספורט Northpace Duffel", "brand": "Northpace", "category": "accessories", "gender": "unisex",
+      "price": 159.90, "description": "תיק 35 ליטר עם תא נפרד לנעליים.",
+      "colors": ["שחור", "כחול כהה"], "sizes": ["מידה אחת"]
+    },
+    {
+      "sku": "ACC-U-1102", "name": "בקבוק מים תרמי Aerofit", "brand": "Aerofit", "category": "accessories", "gender": "unisex",
+      "price": 59.90, "description": "בקבוק נירוסטה 750 מ\"ל ששומר על קור עד 24 שעות.",
+      "colors": ["לבן", "ירוק", "שחור"], "sizes": ["מידה אחת"]
+    }
+  ]
+}

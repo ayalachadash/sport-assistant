@@ -1,0 +1,72 @@
+<header>
+  <div class="logo">STRIDE<span>.</span></div>
+  <div class="title">
+    <strong>עוזר הקניות</strong>
+    <small>ממליץ רק על מוצרים שקיימים במלאי, במחיר האמיתי</small>
+  </div>
+  @if (chat.messages().length) {
+    <button class="ghost" type="button" (click)="chat.reset()">שיחה חדשה</button>
+  }
+</header>
+
+<main #log>
+  @if (!chat.messages().length) {
+    <section class="welcome">
+      <h1>מה מחפשים היום?</h1>
+      <p>ספרו לי מה אתם צריכים, באיזו מידה ובאיזה תקציב, ואמצא את מה שמתאים מהקטלוג.</p>
+      <div class="examples">
+        @for (example of examples; track example) {
+          <button type="button" (click)="submit(example)">{{ example }}</button>
+        }
+      </div>
+    </section>
+  }
+
+  @for (m of chat.messages(); track $index) {
+    <div class="row" [class.user]="m.role === 'user'">
+      <div class="bubble" [class.error]="m.error">{{ m.role === 'assistant' ? text(m.content) : m.content }}</div>
+    </div>
+    @if (m.products?.length) {
+      <div class="cards">
+        @for (p of m.products; track p.product_id) {
+          <app-product-card [product]="p" />
+        }
+      </div>
+    }
+    @if (m.toolCalls?.length || (m.grounding && m.grounding !== 'ok')) {
+      <details class="trace">
+        <summary>איך הגעתי לתשובה</summary>
+        @for (t of m.toolCalls; track $index) {
+          <div class="call" [class.failed]="!t.ok">
+            <code>{{ t.name }}</code> <code class="args">{{ t.arguments | json }}</code>
+            @if (t.error) {
+              <div class="err">{{ t.error }}</div>
+            }
+          </div>
+        }
+        @if (m.grounding === 'repaired') {
+          <div class="note">בדיקת המחירים מצאה בעיה בתשובה הראשונה, והעוזר תיקן אותה.</div>
+        } @else if (m.grounding === 'fallback') {
+          <div class="note">התשובה של המודל לא עברה את בדיקת המחירים, ולכן מוצגת תשובה שנבנתה ישירות מהקטלוג.</div>
+        }
+      </details>
+    }
+  }
+
+  @if (chat.busy()) {
+    <div class="row"><div class="bubble typing"><span></span><span></span><span></span></div></div>
+  }
+</main>
+
+<form (ngSubmit)="submit()">
+  <input
+    name="q"
+    [ngModel]="draft()"
+    (ngModelChange)="draft.set($event)"
+    placeholder="למשל: נעלי ריצה לנשים במידה 39 עד 300 ש&quot;ח"
+    autocomplete="off"
+    maxlength="1000"
+    [disabled]="chat.busy()"
+  />
+  <button type="submit" [disabled]="chat.busy() || !draft().trim()">שליחה</button>
+</form>

@@ -1,0 +1,25 @@
+# secrets
+.env
+*.env.local
+
+# dependencies and build output
+node_modules/
+dist/
+.angular/
+.venv/
+__pycache__/
+.pytest_cache/
+bin/
+obj/
+TestResults/
+
+# local data
+*.db
+*.db-shm
+*.db-wal
+agent/evals/results.json
+
+# editors
+.vs/
+.vscode/
+.idea/

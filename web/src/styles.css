@@ -1,0 +1,18 @@
+:root {
+  --ink: #101828;
+  --accent: #c6f432;
+  --bg: #f5f6f8;
+  --soft: #eef0f4;
+  --line: #e2e5ea;
+  --muted: #667085;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #e9ebef;
+  color: var(--ink);
+  font-family: "Segoe UI", "Rubik", "Assistant", Arial, sans-serif;
+  font-size: 15px;
+}
