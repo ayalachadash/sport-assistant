@@ -12,7 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Data/catalog.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The Web SDK already includes .json files as Content; only make sure the catalog is copied. -->
+    <Content Update="Data/catalog.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
